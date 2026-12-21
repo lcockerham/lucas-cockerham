@@ -4,6 +4,16 @@ Personal site of Lucas Cockerham — Strategic Director of Engineering. Home, ab
 
 Live: https://lucascockerham.com
 
+## Goals
+
+This repo is the source for lucascockerham.com, Lucas Cockerham's personal professional website.
+
+- **Introduce Lucas.** The home and about pages cover his core competencies, bio, education, certifications, and skills.
+- **Show the work history.** The experience page lists his roles and ventures.
+- **Make it easy to get in touch.** The contact page links to his LinkedIn and GitHub profiles.
+- **Stay static and cheap to host.** The site is static files on Cloudflare Workers, rebuilt from an earlier version to drop a monthly hosting fee.
+- **Not here:** server code, a contact form, or a second public address (the `workers.dev` and preview URLs are turned off).
+
 ## Stack
 
 - [Astro](https://astro.build) (static output) + Tailwind CSS
