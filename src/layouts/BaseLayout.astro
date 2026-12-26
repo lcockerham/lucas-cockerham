@@ -4,9 +4,11 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  // Pages that shouldn't be indexed (e.g. the 404 page) get a robots noindex tag and no canonical link.
+  noindex?: boolean;
 }
 
-const { title, description = 'Lucas Cockerham — Strategic Director of Engineering with 20 years of experience building high-performing teams.' } = Astro.props;
+const { title, description = 'Lucas Cockerham — Strategic Director of Engineering with 20 years of experience building high-performing teams.', noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title === 'Lucas Cockerham' ? title : `${title} — Lucas Cockerham | Director of Engineering`;
 
@@ -25,7 +27,7 @@ const currentPath = Astro.url.pathname;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
